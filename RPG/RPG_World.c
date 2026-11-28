@@ -11,6 +11,7 @@
 #include "RPG_Subfunctions.h"
 #include "quest.h"
 #include <stdio.h>
+#include "RPG_Colors.h"
 
 // Stores the player's quests and their progress
 Quest QuestLog[Max_Quest] = {0};
@@ -19,12 +20,13 @@ Quest QuestLog[Max_Quest] = {0};
  * @brief Show the world menu.
  */
 void showWorldMenu(void) {
-    printf("\n=== WORLD MENU ===\n");
-    printf("1. Village\n");
-    printf("2. Forest\n");
-    printf("3. Cave\n");
-    printf("0. Exit Game\n");
-    printf("Choose a location: ");
+    printf("\n%s%s=== WORLD MENU ===%s\n", 
+           RPG_BOLD , RPG_GOLD, RPG_RESET);
+    printf("%s1. Village%s\n", RPG_HEALTH, RPG_RESET);
+    printf("%s2. Forest%s\n", RPG_FOREST, RPG_RESET);
+    printf("%s3. Cave%s\n", RPG_DAMAGE, RPG_RESET);
+    printf("%s0. Exit Game%s\n", RPG_GRAY, RPG_RESET);
+    printf("%sChoose a location: %s", RPG_ICE, RPG_RESET);
 }
 
 /**
@@ -43,34 +45,76 @@ int getWorldChoice(void) {
  * @brief Shows the village options.
  */
 void showVillageMenu(void) {
-    printf("\n=== VILLAGE MENU ===\n");
-    printf("1. Rest\n");
-    printf("2. Shop\n");
-    printf("3. Quest Board\n");
-    printf("0. Leave Village\n");
-    printf("Choose an option: ");
+    printf("\n%s%s=== VILLAGE MENU ===%s\n",
+           RPG_BOLD, RPG_GOLD, RPG_RESET);
+
+    printf("%sWelcome to the %sVillage!%s\n\n",
+           RPG_IVORY, RPG_GOLD, RPG_RESET);
+
+    printf("1. %sRest%s\n", RPG_HEALTH, RPG_RESET);
+    printf("2. %sShop%s\n", RPG_CURRENCY, RPG_RESET);
+    printf("3. %sQuest Board%s\n", RPG_MAGIC, RPG_RESET);
+    printf("%s0. Leave Village%s\n", RPG_GRAY, RPG_RESET);
+    printf("%sChoose an option: %s", RPG_ICE, RPG_RESET);
 }
 
 /**
  * @brief Shows the shop menu.
  */
 void showShopMenu(void) {
-    printf("\n=== VILLAGE SHOP ===\n");
-    printf("1. Buy HP Potion - 10 Gold\n");
-    printf("2. Buy MP Potion - 10 Gold\n");
-    printf("3. Buy Ice Flask - 20 Gold\n");
-    printf("4. Buy Cleansing Potion - 50 Gold\n");
-    printf("5. Buy Spell Scroll: Check - 200 Gold\n");
-    printf("6. Buy Spell Scroll: FireBolt - 200 Gold\n");
-    printf("7. Buy Spell Scroll: Stone Skin - 200 Gold\n");
-    printf("8. Buy Spell Scroll: Poison Shot - 200 Gold\n");
-    printf("9. Buy Spell Scroll: Icy Spray - 200 Gold\n");
-    printf("10. Buy Spell Scroll: Inner Fire - 200 Gold\n");
-    printf("11. Buy Spell Scroll: Slime Shot - 200 Gold\n");
-    printf("12. Buy Spell Scroll: Magic Missile - 200 Gold\n");
-    printf("13. Buy Spell Scroll: Heal - 200 Gold\n");
-    printf("0. Leave Shop\n");
-    printf("Choose an option: ");
+    printf("\n%s%s=== VILLAGE SHOP ===%s\n",
+           RPG_BOLD, RPG_GOLD, RPG_RESET);
+    
+    printf("%sWelcome adventurer! Take a look around.%s\n",
+           RPG_IVORY, RPG_RESET);
+    
+     printf("\n%s--- Consumables ---%s\n",
+           RPG_HEALTH, RPG_RESET);
+
+    printf("1. Buy %sHP Potion%s - %s10 Gold%s\n",
+           RPG_HEALTH, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("2. Buy %sMP Potion%s - %s10 Gold%s\n",
+           RPG_MANA, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("3. Buy %sIce Flask%s - %s20 Gold%s\n",
+           RPG_ICE, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("4. Buy %sCleansing Potion%s - %s50 Gold%s\n",
+           RPG_IVORY, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("\n%s--- Spell Scrolls ---%s\n",
+           RPG_MAGIC, RPG_RESET);
+
+    printf("5. Buy %sCheck%s - %s200 Gold%s\n",
+           RPG_SILVER, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("6. Buy %sFireBolt%s - %s200 Gold%s\n",
+           RPG_FIRE, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("7. Buy %sStone Skin%s - %s200 Gold%s\n",
+           RPG_EARTH, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("8. Buy %sPoison Shot%s - %s200 Gold%s\n",
+           RPG_POISON, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("9. Buy %sIcy Spray%s - %s200 Gold%s\n",
+           RPG_ICE, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("10. Buy %sInner Fire%s - %s200 Gold%s\n",
+           RPG_AMBER, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("11. Buy %sSlime Shot%s - %s200 Gold%s\n",
+           RPG_SLIME, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("12. Buy %sMagic Missile%s - %s200 Gold%s\n",
+           RPG_MAGIC, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("13. Buy %sHeal%s - %s200 Gold%s\n",
+           RPG_HEALTH, RPG_RESET, RPG_CURRENCY, RPG_RESET);
+
+    printf("\n%s0. Leave Shop%s\n", RPG_GRAY, RPG_RESET);
+
 }
 
 /**
@@ -80,7 +124,8 @@ void buyShopItem(World* const Game, int itemID, int price) {
 
     // Check if the player has enough gold
     if (Game->Hero.stats.gold < price) {
-        printf("You do not have enough gold!\n");
+        printf("%sYou do not have enough gold!%s\n",
+               RPG_DAMAGE, RPG_RESET);
         return;
     }
 
@@ -93,8 +138,10 @@ void buyShopItem(World* const Game, int itemID, int price) {
 
             Game->Hero.stats.gold = Game->Hero.stats.gold - price;
 
-            printf("Purchase successful!\n");
-            printf("Gold remaining: %d\n", Game->Hero.stats.gold);
+            printf("%sPurchase successful!\n%s",
+                   RPG_HEALTH, RPG_RESET);
+
+            printf("Gold remaining: %s%d%s\n", RPG_CURRENCY, Game->Hero.stats.gold, RPG_RESET);
             return;
         }
     }
@@ -128,7 +175,8 @@ void visitShop(World* const Game) {
     while (shopChoice != 0) {
         showShopMenu();
 
-        printf("Current Gold: %d\n", Game->Hero.stats.gold);
+        printf("Current Gold: %s%d%s\n", RPG_CURRENCY, Game->Hero.stats.gold, RPG_RESET);
+        printf("\n%sChoose an option: %s", RPG_ICE, RPG_RESET);
         scanf("%d", &shopChoice);
 
         if (shopChoice == 1) {
@@ -158,9 +206,11 @@ void visitShop(World* const Game) {
         } else if (shopChoice == 13) {
             buyShopItem(Game, 13, 200);
         } else if (shopChoice == 0) {
-            printf("You left the Shop.\n");
+            printf("%sYou left the Shop.%s\n",
+                   RPG_GRAY, RPG_RESET);
         } else {
-            printf("Invalid shop option.\n");
+            printf("%sInvalid shop option.%s\n",
+                   RPG_DAMAGE, RPG_RESET);
         }
     }
 }
@@ -208,16 +258,26 @@ void visitVillage(World* const Game) {
             Game->Hero.stats.hp = Game->Hero.stats.max_hp;
             Game->Hero.stats.mp = Game->Hero.stats.max_mp;
 
-            printf("You rested at the Village!\n");
-            printf("Your HP and MP have been fully restored!\n");
+            printf("You rested at the %sVillage!%s\n",
+                   RPG_GOLD, RPG_RESET);
+
+            printf("Your %sHP%s and %sMP%s have been %sfully restored!%s\n",
+                   RPG_HEALTH, RPG_RESET,
+                   RPG_MANA, RPG_RESET,
+                   RPG_HEALTH, RPG_RESET);
+
         } else if (villageChoice == 2) {
             visitShop(Game);
         } else if (villageChoice == 3) {
             visitQuestBoard();
         } else if (villageChoice == 0) {
-            printf("You left the village.\n");
+            printf("%sYou left the village.%s\n",
+                   RPG_GRAY, RPG_RESET);
+
         } else {
-            printf("Invalid village option.\n");
+            printf("%sInvalid village option.%s\n",
+                   RPG_DAMAGE, RPG_RESET);
+
         }
     }
 }

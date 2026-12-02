@@ -1,6 +1,10 @@
+#include "RPG_Subfunctions.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <time.h>
 
-int main(void) { return 0; }
+int main(void) {
+    World Game;
+    save_menu(&Game);
+    return 0;
+}

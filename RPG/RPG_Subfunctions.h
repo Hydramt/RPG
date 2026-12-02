@@ -231,8 +231,7 @@ typedef struct {
 /**
  * @brief Apply Buffs and Debuffs. Then Decrease them
  *
- * @param Enemy The Structure to hold the Enemy
- * @param Hero The Structure to hold the Player
+ * @param Game holds the world, the enemy and the hero
  * @return Buff and Debuff damage and effects
  */
 int buffs_debuffs(World* const Game);
@@ -240,8 +239,7 @@ int buffs_debuffs(World* const Game);
 /**
  * @brief How the Enemy makes decisions and attacks
  *
- * @param Enemy The Structure to hold the Enemy
- * @param Hero The Structure to hold the Player
+ * @param Game holds the world, the enemy and the hero
  * @return Enemy damage and effects
  */
 int enemy_ai(World* const Game);
@@ -249,8 +247,7 @@ int enemy_ai(World* const Game);
 /**
  * @brief How the Hero deals damage and inflicts effects
  *
- * @param Enemy The Structure to hold the Enemy
- * @param Hero The Structure to hold the Player
+ * @param Game holds the world, the enemy and the hero
  * @return Hero damage and effects
  */
 int damage_calculator(World* const Game);
@@ -260,8 +257,7 @@ int damage_calculator(World* const Game);
  *
  * @param spell ID For which specific spell is called
  * @param description 0 if you want the name 1 if you want to use in a battle
- * @param Enemy The Structure to hold the Enemy
- * @param Hero The Structure to hold the Player
+ * @param Game holds the world, the enemy and the hero
  * @return Name of Spell or Casting of spell
  */
 const char* spells(int spell, int description, World* const Game);
@@ -271,8 +267,7 @@ const char* spells(int spell, int description, World* const Game);
  *
  * @param item ID For which specific item is called
  * @param description 0 if you want the name 1 if you want to use in a battle
- * @param Enemy The Structure to hold the Enemy
- * @param Hero The Structure to hold the Player
+ * @param Game holds the world, the enemy and the hero
  * @return Name of Item or Using of item
  */
 const char* items(int item, int description, World* const Game);
@@ -280,7 +275,7 @@ const char* items(int item, int description, World* const Game);
 /**
  * @brief Set Monster Stats to new Monster Stats
  *
- * @param Enemy The Structure to hold the Enemy
+ * @param Game holds the world, the enemy and the hero
  * @param grab Which enemy it sets to
  * @return New Monster Stats
  */
@@ -297,7 +292,7 @@ int exp_needed(int lvl);
 /**
  * @brief how much exp a monster gives when it dies
  *
- * @param Enemy The Structure to hold the Enemy
+ * @param Game holds the world, the enemy and the hero
  * @return exp the monster is worth
  */
 int exp_reward(World* const Game);
@@ -306,10 +301,17 @@ int exp_reward(World* const Game);
  * @brief Gives the Hero exp for killing a monster and levels them up the max
  * level is 25
  *
- * @param Hero The Structure to hold the Player
- * @param Enemy The Structure to hold the Enemy
+ * @param Game holds the world, the enemy and the hero
  * @return 1 if the Hero leveled up, 0 if not
  */
 int level_up(World* const Game);
+
+/**
+ * @brief Makes the save menu for the player
+ *
+ * @param Game holds the world, the enemy and the hero
+ * @return print of save menu and options to save and load
+ */
+int save_menu(World* const Game);
 
 #endif

@@ -4,8 +4,9 @@
 #include <string.h>
 #include <time.h>
 
-int check(int grab) {
-    switch (grab) {
+int check(int type) {
+    // Check monster type
+    switch (type) {
         case 1:
             printf("The Mad Bunny\n");
             printf("Str:3 Def:0\n");

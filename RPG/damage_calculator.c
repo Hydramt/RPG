@@ -28,7 +28,7 @@ int damage_calculator(
     }
     // Else if Hero's attack is exactly 0
     else if (Game->Hero.stats.temp_atk == 0) {
-        // Empty case for spells :D
+        // Empty case for non-damaging spells/items :D
     }
     // If Hero did less damage than the enemies defense then deal one damage
     else if (Game->Enemy.stats.temp_def > Game->Hero.stats.temp_atk) {

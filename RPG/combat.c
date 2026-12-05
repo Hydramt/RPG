@@ -8,7 +8,7 @@
 
 int combat(
     /**
-     * @brief The Structure to contain the player character
+     * @brief Game holds the world, the enemy and the hero
      */
     World* const Game
 ) {
@@ -48,7 +48,7 @@ int combat(
     }
     count = 0;
 
-    // check the hero and the Enemy are alive
+    // While the Hero and the Enemy are alive
     while (Game->Hero.stats.hp > 0 && Game->Enemy.stats.hp > 0) {
 
         // Reset spell count for each combat turn
@@ -78,12 +78,12 @@ int combat(
 
         // Check if the enemy is alive
         if (Game->Enemy.stats.hp != 0) {
-            // If it is the player makes a choice
+            // Player makes a choice
             printf("Enter your choice: ");
             scanf("%d", &player_choice);
         }
 
-        // If the player chose 1
+        // If the player chooses fight
         if (player_choice == 1) {
             // The player attacks and sets the enemy to retaliate
             Game->Hero.stats.temp_atk = Game->Hero.stats.atk;
@@ -91,7 +91,7 @@ int combat(
             battle_check = 1;
         }
 
-        // If the player chose 2
+        // If the player chooses magic
         else if (player_choice == 2) {
 
             // Make Options for each Magic attack
@@ -136,9 +136,10 @@ int combat(
                     input_sticker = 0;
                 }
 
-                // If the player inputted a incorrect input return Invalid Input
+                // If the player inputted a incorrect input
                 else {
-                    printf("Invalid Input\n");
+                    INCORRECT_INPUT;
+                    player_choice = 0;
                 }
 
                 // Reset count
@@ -165,7 +166,6 @@ int combat(
 
                 // Check if out of items
                 if (count == 0) {
-                    printf("Test\n");
                     printf("No items left\n");
                     input_sticker = 0;
                     player_choice = 0;
@@ -242,6 +242,11 @@ int combat(
                     // Allows the enemy to retaliate
                     battle_check = 1;
                 }
+                // If the player input incorrectly
+                else {
+                    INCORRECT_INPUT;
+                    player_choice = 0;
+                }
 
                 // Reset count
                 count = 0;
@@ -255,9 +260,10 @@ int combat(
             return 0;
         }
 
-        // If player enters an invalid choice
+        // If the player input incorrectly
         else {
-            printf("\nInvalid Choice! Please enter a number 1-4.\n\n");
+            INCORRECT_INPUT;
+            player_choice = 0;
         }
 
         // Check if the Hero attacked

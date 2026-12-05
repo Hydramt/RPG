@@ -12,6 +12,13 @@
 #ifndef RPG_Subfunctions_H
 #define RPG_Subfunctions_H
 
+#define INCORRECT_INPUT /*For when someone inputs something incorrectly*/      \
+    do {                                                                       \
+        while ((getchar()) != '\n') /*Clear Input buffer*/                     \
+            ;                                                                  \
+        printf("Incorrect input\n");                                           \
+    } while (0)
+
 /**
  * @brief How many turns of what buffs you have
  */
@@ -43,13 +50,13 @@ typedef struct debuffs {
      */
     int burn;
     /**
-     * @brief -poison amount hp
-     */
-    int poison;
-    /**
      * @brief *0.5 atk (chill cancels out burn)
      */
     int chill;
+    /**
+     * @brief -poison amount hp
+     */
+    int poison;
     /**
      * @brief -5, -10, -15 mp/hp
      */
@@ -223,6 +230,9 @@ typedef struct {
     Gimmick gimmick;
 } Opponent;
 
+/**
+ * @brief The World: Contains the Hero, their Enemies, and any world triggers
+ */
 typedef struct {
     Opponent Enemy;
     Player Hero;
@@ -312,6 +322,6 @@ int level_up(World* const Game);
  * @param Game holds the world, the enemy and the hero
  * @return print of save menu and options to save and load
  */
-int save_menu(World* const Game);
+int save_menu(World* const Game, int saving);
 
 #endif

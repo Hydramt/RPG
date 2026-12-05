@@ -320,7 +320,9 @@ int enemy_ai(
         else {
             assets(8);
         }
-    } else if (Game->Enemy.stats.enemy_type == 4) {
+    }
+    // Check if it is an Icy Stag if so make Icy Stag pictures
+    else if (Game->Enemy.stats.enemy_type == 4) {
         // If Enemy has more temp def than actual def
         if (Game->Enemy.stats.temp_def > (Game->Enemy.stats.def + 3)) {
             assets(11);

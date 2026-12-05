@@ -8,22 +8,30 @@ int buffs_debuffs(World* const Game) {
 
     // If Hero has cleanse
     if (Game->Hero.buff.cleanse > 0) {
+        // If the hero has burn
         if (Game->Hero.debuff.burn > 0) {
+            // Reduce it and cleanse by 1
             Game->Hero.debuff.burn--;
             Game->Hero.buff.cleanse--;
             printf("The Hero's burn is reduced\n");
         }
+        // If the hero has poison
         if (Game->Hero.debuff.poison > 0) {
+            // Reduce it and cleanse by 1
             Game->Hero.debuff.poison--;
             Game->Hero.buff.cleanse--;
             printf("The Hero's poison is reduced\n");
         }
+        // If the hero has chill
         if (Game->Hero.debuff.chill > 0) {
+            // Reduce it and cleanse by 1
             Game->Hero.debuff.chill--;
             Game->Hero.buff.cleanse--;
             printf("The Hero's chill is reduced\n");
         }
+        // If the hero has slime
         if (Game->Hero.debuff.slime > 0) {
+            // Reduce it and cleanse by 1
             Game->Hero.debuff.slime--;
             Game->Hero.buff.cleanse--;
             printf("The Hero's slime is reduced\n");
@@ -150,22 +158,30 @@ int buffs_debuffs(World* const Game) {
 
     // If Enemy has cleanse
     if (Game->Enemy.buff.cleanse > 0) {
+        // If the Enemy has burn
         if (Game->Enemy.debuff.burn > 0) {
+            // Reduce it and cleanse by 1
             Game->Enemy.debuff.burn--;
             Game->Enemy.buff.cleanse--;
             printf("The Enemy's burn is reduced\n");
         }
+        // If the Enemy has poison
         if (Game->Enemy.debuff.poison > 0) {
+            // Reduce it and cleanse by 1
             Game->Enemy.debuff.poison--;
             Game->Enemy.buff.cleanse--;
             printf("The Enemy's poison is reduced\n");
         }
+        // If the Enemy has chill
         if (Game->Enemy.debuff.chill > 0) {
+            // Reduce it and cleanse by 1
             Game->Enemy.debuff.chill--;
             Game->Enemy.buff.cleanse--;
             printf("The Enemy's chill is reduced\n");
         }
+        // If the Enemy has slime
         if (Game->Enemy.debuff.slime > 0) {
+            // Reduce it and cleanse by 1
             Game->Enemy.debuff.slime--;
             Game->Enemy.buff.cleanse--;
             printf("The Enemy's slime is reduced\n");

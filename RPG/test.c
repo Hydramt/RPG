@@ -3,8 +3,4 @@
 #include <stdlib.h>
 #include <string.h>
 
-int main(void) {
-    World Game;
-    save_menu(&Game);
-    return 0;
-}
+int main(void) { return 0; }

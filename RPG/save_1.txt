@@ -1,0 +1,31 @@
+Hp: 100
+Max_Hp: 100
+Mp: 100
+Max_Mp: 100
+Atk: 5
+Def: 1
+Exp: 0
+Lvl: 1
+Gold: 50
+
+Item_1: 1, 1, 2
+Item_2: 2, 1, 1
+Item_3: 3, 1, 1
+Item_4: 0, 0, 0
+Item_5: 0, 0, 0
+Item_6: 0, 0, 0
+Item_7: 0, 0, 0
+Item_8: 0, 0, 0
+Item_9: 0, 0, 0
+Item_10: 0, 0, 0
+
+Spell_1: 1, 0, 0
+Spell_2: 2, 0, 0
+Spell_3: 3, 0, 0
+Spell_4: 4, 0, 0
+Spell_5: 0, 0, 0
+Spell_6: 0, 0, 0
+Spell_7: 0, 0, 0
+Spell_8: 0, 0, 0
+Spell_9: 0, 0, 0
+Spell_10: 0, 0, 0

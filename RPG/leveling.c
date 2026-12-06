@@ -13,6 +13,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "RPG_Colors.h"
 
 int exp_needed(
     /**
@@ -71,13 +72,15 @@ int level_up(
 
     // If the Hero is already max level don't give exp
     if (Game->Hero.stats.lvl >= 25) {
-        printf("The hero is already max level\n");
+        printf("The hero is already %smax level%s\n",
+               RPG_GOLD, RPG_RESET);
         return 0;
     }
 
     // Give the Hero exp for the monster
     Game->Hero.stats.exp = Game->Hero.stats.exp + exp_reward(Game);
-    printf("The Hero gained %d Exp\n", exp_reward(Game));
+    printf("The Hero gained %s%d Exp%s\n",
+           RPG_GOLD, exp_reward(Game), RPG_RESET);
 
     // While the Hero has enough exp and isn't max level
     while (Game->Hero.stats.exp >= exp_needed(Game->Hero.stats.lvl) &&
@@ -98,27 +101,34 @@ int level_up(
             Game->Hero.stats.def++;
         }
 
-        printf("Level up! The Hero is now Lvl %d\n", Game->Hero.stats.lvl);
+        printf("%s%sLevel up!%s The Hero is now %sLvl %d%s\n",
+               RPG_BOLD, RPG_GOLD, RPG_RESET,
+               RPG_GOLD, Game->Hero.stats.lvl, RPG_RESET);
     }
 
     // If the Hero leveled up restore their hp and mp
     if (leveled == 1) {
         Game->Hero.stats.hp = Game->Hero.stats.max_hp;
         Game->Hero.stats.mp = Game->Hero.stats.max_mp;
-        printf("The Hero's Hp and Mp were fully restored!\n");
+        printf("The Hero's %sHp%s and %sMp%s were %sfully restored!%s\n",
+               RPG_HEALTH, RPG_RESET, RPG_MANA, RPG_RESET,
+               RPG_HEALTH, RPG_RESET);
     }
 
     // If the Hero hit max level throw away leftover exp
     if (Game->Hero.stats.lvl >= 25) {
         Game->Hero.stats.exp = 0;
-        printf("The Hero reached max level!\n");
+        printf("The Hero reached %s%smax level!%s\n",
+               RPG_BOLD, RPG_GOLD, RPG_RESET);
     }
     // Otherwise print how much exp is left
     else {
         printf(
-            "Exp: %d/%d\n",
+            "Exp: %s%d/%d%s\n",
+            RPG_GOLD,
             Game->Hero.stats.exp,
-            exp_needed(Game->Hero.stats.lvl)
+            exp_needed(Game->Hero.stats.lvl),
+            RPG_RESET
         );
     }
 

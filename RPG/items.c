@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "RPG_Colors.h"
 
 const char* items(
     /**
@@ -48,9 +49,9 @@ const char* items(
                 Game->Hero.stats.mp = Game->Hero.stats.mp + 30;
                 if (Game->Hero.stats.mp > Game->Hero.stats.max_mp) {
                     Game->Hero.stats.mp = Game->Hero.stats.max_mp;
-                    printf("The Hero restored their Mp to Max\n");
+                    printf("The Hero restored their %sMp to Max%s\n", RPG_MANA, RPG_RESET);
                 } else {
-                    printf("The Hero restored 30Mp\n");
+                    printf("The Hero restored %s30Mp%s\n", RPG_MANA, RPG_RESET);
                 }
             }
             break;
@@ -97,9 +98,9 @@ const char* items(
                     }
                 }
                 if (count == 10) {
-                    printf("Too many spells\n");
+                    printf("%sToo many spells%s\n", RPG_DAMAGE, RPG_RESET);
                 } else {
-                    printf("You Learned Check!\n");
+                    printf("You Learned %sCheck!%s\n", RPG_SILVER, RPG_RESET);
                 }
             }
             break;
@@ -122,9 +123,9 @@ const char* items(
                     }
                 }
                 if (count == 10) {
-                    printf("Too many spells\n");
+                    printf("%sToo many spells%s\n", RPG_DAMAGE, RPG_RESET);
                 } else {
-                    printf("You Learned Firebolt!\n");
+                    printf("You Learned %sFirebolt!%s\n", RPG_FIRE, RPG_RESET);
                 }
             }
         case 7:
@@ -146,9 +147,9 @@ const char* items(
                     }
                 }
                 if (count == 10) {
-                    printf("Too many spells\n");
+                    printf("%sToo many spells%s\n", RPG_DAMAGE, RPG_RESET);
                 } else {
-                    printf("You Learned Stone Skin!\n");
+                    printf("You Learned %sStone Skin!%s\n", RPG_EARTH, RPG_RESET);
                 }
             }
             break;
@@ -171,9 +172,9 @@ const char* items(
                     }
                 }
                 if (count == 10) {
-                    printf("Too many spells\n");
+                    printf("%sToo many spells%s\n", RPG_DAMAGE, RPG_RESET);
                 } else {
-                    printf("You Learned Poison Shot!\n");
+                    printf("You Learned %sPoison Shot!%s\n", RPG_POISON, RPG_RESET);
                 }
             }
             break;
@@ -196,9 +197,9 @@ const char* items(
                     }
                 }
                 if (count == 10) {
-                    printf("Too many spells\n");
+                    printf("%sToo many spells%s\n", RPG_DAMAGE, RPG_RESET);
                 } else {
-                    printf("You Learned Icy Spray!\n");
+                    printf("You Learned %sIcy Spray!%s\n", RPG_ICE, RPG_RESET);
                 }
             }
             break;
@@ -221,9 +222,9 @@ const char* items(
                     }
                 }
                 if (count == 10) {
-                    printf("Too many spells\n");
+                    printf("%sToo many spells%s\n", RPG_DAMAGE, RPG_RESET);
                 } else {
-                    printf("You Learned Inner Fire!\n");
+                    printf("You Learned %sInner Fire!%s\n", RPG_AMBER, RPG_RESET);
                 }
             }
             break;
@@ -246,9 +247,9 @@ const char* items(
                     }
                 }
                 if (count == 10) {
-                    printf("Too many spells\n");
+                    printf("%sToo many spells%s\n", RPG_DAMAGE, RPG_RESET);
                 } else {
-                    printf("You Learned Slime Shot!\n");
+                    printf("You Learned %sSlime Shot!%s\n", RPG_SLIME, RPG_RESET);
                 }
             }
             break;
@@ -271,9 +272,9 @@ const char* items(
                     }
                 }
                 if (count == 10) {
-                    printf("Too many spells\n");
+                    printf("%sToo many spells%s\n", RPG_DAMAGE, RPG_RESET);
                 } else {
-                    printf("You Learned Magic Missile!\n");
+                    printf("You Learned %sMagic Missile!%s\n", RPG_MAGIC, RPG_RESET);
                 }
             }
             break;
@@ -296,9 +297,9 @@ const char* items(
                     }
                 }
                 if (count == 10) {
-                    printf("Too many spells\n");
+                    printf("%sToo many spells%s\n", RPG_DAMAGE, RPG_RESET);
                 } else {
-                    printf("You Learned Heal!\n");
+                    printf("You Learned %sHeal!%s\n", RPG_HEALTH, RPG_RESET);
                 }
             }
             break;

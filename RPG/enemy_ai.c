@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "RPG_Colors.h"
 
 int enemy_ai(
     /**
@@ -20,7 +21,8 @@ int enemy_ai(
         // It burns 20 mp to enter a Frenzy
         if ((Game->Enemy.stats.hp <= (Game->Enemy.stats.max_hp / 2)) &&
             Game->Enemy.stats.mp >= 20) {
-            printf("Mad Bunny entered a Frenzy!");
+            printf("%sMad Bunny%s entered a %sFrenzy!%s",
+                   RPG_DAMAGE, RPG_RESET, RPG_AMBER, RPG_RESET);
             Game->Enemy.buff.frenzy = 5;
             Game->Enemy.stats.mp = 0;
             Game->Enemy.stats.temp_atk = 0;
@@ -28,16 +30,19 @@ int enemy_ai(
         // Otherwise it checks if it is in a rage, and if it isn't
         // And it rolled a 4 it lollygags instead of anything else
         else if (decision == 4 && Game->Enemy.buff.frenzy <= 0) {
-            printf("Mad Bunny lollygags");
+            printf("%sMad Bunny%s lollygags",
+                   RPG_DAMAGE, RPG_RESET);
             Game->Enemy.stats.temp_atk = 0;
         }
         // Then if it is in a rage it headbutts hard
         else if (Game->Enemy.buff.frenzy > 0) {
-            printf("Mad Bunny headbutts hard");
+            printf("%sMad Bunny%s headbutts hard",
+                   RPG_DAMAGE, RPG_RESET);
         }
         // If it is not in a rage it just headbutts regularly
         else {
-            printf("Mad Bunny headbutts");
+            printf("%sMad Bunny%s headbutts",
+                   RPG_DAMAGE, RPG_RESET);
         }
     }
 
@@ -52,7 +57,8 @@ int enemy_ai(
             // The Flame Wolf sets itself on fire for 10 mana
             Game->Enemy.stats.mp = Game->Enemy.stats.mp - 10;
             Game->Enemy.debuff.burn = Game->Enemy.debuff.burn + 5;
-            printf("The Flame Wolf ignited!");
+            printf("The %sFlame Wolf%s %signited!%s",
+                   RPG_FIRE, RPG_RESET, RPG_FIRE, RPG_RESET);
             Game->Enemy.stats.temp_atk = 0;
         }
         // If the Flame Wolf has less then 5 mp and has more than 0 burn
@@ -75,7 +81,8 @@ int enemy_ai(
                 Game->Enemy.debuff.burn = 0;
             }
             Game->Enemy.stats.temp_atk = 0;
-            printf("The Flame Wolf drank the flames");
+            printf("The %sFlame Wolf%s drank the %sflames%s",
+                   RPG_FIRE, RPG_RESET, RPG_FIRE, RPG_RESET);
         }
         // If the decision is 3 and the Flame Wolf has 10 or more mana
         else if (decision > 2 && Game->Enemy.stats.mp >= 10) {
@@ -85,7 +92,8 @@ int enemy_ai(
             Game->Enemy.stats.mp = Game->Enemy.stats.mp - 10;
             // And deals 1/2 of its burn to the Hero
             Game->Hero.debuff.burn += (Game->Enemy.debuff.burn * 0.5);
-            printf("The Flame Wolf slices with its fiery claws");
+            printf("The %sFlame Wolf%s slices with its %sfiery claws%s",
+                   RPG_FIRE, RPG_RESET, RPG_FIRE, RPG_RESET);
         }
         // If the enemy has burn
         else if (Game->Enemy.debuff.burn > 0) {
@@ -95,11 +103,13 @@ int enemy_ai(
             Game->Enemy.debuff.burn += 3;
             Game->Enemy.stats.temp_atk = Game->Enemy.debuff.burn;
             Game->Enemy.stats.mp += 5;
-            printf("The Flame Wolf burns hotter!");
+            printf("The %sFlame Wolf%s %sburns hotter!%s",
+                   RPG_FIRE, RPG_RESET, RPG_FIRE, RPG_RESET);
         }
         // If The Fire Wolf has no burn and no mana
         else {
-            printf("The Flame Wolf slices with its claws");
+            printf("The %sFlame Wolf%s slices with its claws",
+                   RPG_FIRE, RPG_RESET);
         }
     }
 
@@ -127,7 +137,8 @@ int enemy_ai(
                 // If The Hero has no slime
                 if (Game->Hero.debuff.slime == 0) {
                     // Add 4 slime and 0 dmg
-                    printf("Slime %d slimes you", i + 1);
+                    printf("%sSlime %d%s slimes you",
+                           RPG_SLIME, i + 1, RPG_RESET);
                     Game->Enemy.stats.temp_atk = 0;
                     Game->Hero.debuff.slime = 4;
                 }
@@ -135,14 +146,16 @@ int enemy_ai(
                 // If The Hero has less than 5 slime
                 else if (Game->Hero.debuff.slime < 5) {
                     // Add 2 slime and deal normal dmg
-                    printf("Slime %d attempts to engulf you", i + 1);
+                    printf("%sSlime %d%s attempts to engulf you",
+                           RPG_SLIME, i + 1, RPG_RESET);
                     Game->Hero.debuff.slime += 2;
                 }
 
                 // If The Hero has less than 10 slime
                 else if (Game->Hero.debuff.slime < 10) {
                     // Add 2 slime and deal double dmg
-                    printf("Slime %d surrounds you", i + 1);
+                    printf("%sSlime %d%s surrounds you",
+                           RPG_SLIME, i + 1, RPG_RESET);
                     Game->Hero.debuff.slime += 2;
                     Game->Enemy.stats.temp_atk *= 2;
                 }
@@ -151,7 +164,8 @@ int enemy_ai(
                 else {
                     // Add 2 slime and deal triple dmg
                     printf(
-                        "Slime %d completely surrounds you and grows", i + 1
+                        "%sSlime %d%s completely surrounds you and grows",
+                        RPG_SLIME, i + 1, RPG_RESET
                     );
                     Game->Hero.debuff.slime += 2;
                     Game->Enemy.stats.temp_atk *= 3;
@@ -167,7 +181,8 @@ int enemy_ai(
 
                 // If The Hero has no slime
                 if (Game->Hero.debuff.slime == 0) {
-                    printf("A Slime slimes you");
+                    printf("A %sSlime%s slimes you",
+                           RPG_SLIME, RPG_RESET);
                     Game->Enemy.stats.temp_atk = 0;
                     Game->Hero.debuff.slime = 4;
                 }
@@ -175,14 +190,16 @@ int enemy_ai(
                 // If The Hero has less than 5 slime
                 else if (Game->Hero.debuff.slime < 5) {
                     // Add 2 slime and deal normal dmg
-                    printf("A Slime attempts to engulf you", i);
+                    printf("A %sSlime%s attempts to engulf you",
+                           RPG_SLIME, RPG_RESET);
                     Game->Hero.debuff.slime += 2;
                 }
 
                 // If The Hero has less than 10 slime
                 else if (Game->Hero.debuff.slime < 10) {
                     // Add 2 slime and deal double dmg
-                    printf("A Slime %d surrounds you", i);
+                    printf("A %sSlime %d%s surrounds you",
+                           RPG_SLIME, RPG_RESET);
                     Game->Hero.debuff.slime += 2;
                     Game->Enemy.stats.temp_atk *= 2;
                 }
@@ -190,7 +207,8 @@ int enemy_ai(
                 // Otherwise
                 else {
                     // Add 2 slime and deal triple dmg
-                    printf("A Slime %d completely surrounds you and grows", i);
+                    printf("A %sSlime %d%s completely surrounds you and grows",
+                           RPG_SLIME, RPG_RESET);
                     Game->Hero.debuff.slime += 2;
                     Game->Enemy.stats.temp_atk *= 3;
                     Game->Enemy.stats.hp += 5;
@@ -203,7 +221,8 @@ int enemy_ai(
             // Make a new slime
             Game->Enemy.gimmick.multiply += 1;
             Game->Enemy.stats.max_hp += 20;
-            printf("A new slime spawns!");
+            printf("A new %sslime%s spawns!",
+                   RPG_SLIME, RPG_RESET);
             // If slimes still have more hp than they should, put it equal to
             // their max hp
             if (Game->Enemy.stats.hp > Game->Enemy.stats.max_hp) {
@@ -219,7 +238,8 @@ int enemy_ai(
         if ((Game->Enemy.debuff.burn || Game->Enemy.debuff.chill ||
              Game->Enemy.debuff.poison || Game->Enemy.debuff.slime) &&
             Game->Enemy.buff.cleanse == 0) {
-            printf("The Icy Stag began to cleanse itself");
+            printf("The %sIcy Stag%s began to %scleanse%s itself",
+                   RPG_ICE, RPG_RESET, RPG_IVORY, RPG_RESET);
             // The stag gains cleanse
             Game->Enemy.buff.cleanse += 3;
             Game->Enemy.stats.temp_atk = 0;
@@ -230,12 +250,14 @@ int enemy_ai(
             (Game->Enemy.stats.hp <= (Game->Enemy.stats.max_hp / 2)) &&
             (Game->Enemy.stats.mp >= 10)
         ) {
-            printf("The Icy Stag grew a defensive shell to protect itself");
+            printf("The %sIcy Stag%s grew a %sdefensive shell%s to protect itself",
+                   RPG_ICE, RPG_RESET, RPG_ICE, RPG_RESET);
 
             // If Hero attacked this turn
             if (Game->Hero.stats.temp_atk > 0) {
                 // Deal damage and apply Chill
-                printf("\nYou hit the hard icy shell and took 5 dmg");
+                printf("\nYou hit the hard icy shell and took %s5 dmg%s",
+                       RPG_DAMAGE, RPG_RESET);
                 Game->Hero.stats.hp -= 5;
                 Game->Hero.debuff.chill += 2;
             }
@@ -248,7 +270,8 @@ int enemy_ai(
         // If The Icy Stag has 15 mp
         else if (Game->Enemy.stats.mp > 15) {
             // Icy Stag casts Blizzard (Chill + Atk)
-            printf("The Icy Stag whipped up a blizzard!");
+            printf("The %sIcy Stag%s whipped up a %sblizzard!%s",
+                   RPG_ICE, RPG_RESET, RPG_ICE, RPG_RESET);
             // Apply chill
             Game->Hero.debuff.chill += 3;
             Game->Enemy.stats.temp_atk += Game->Hero.debuff.chill;
@@ -257,7 +280,8 @@ int enemy_ai(
         // Else
         else {
             // Icy Stag just attacks
-            printf("The Icy Stag attempts to trample you!");
+            printf("The %sIcy Stag%s attempts to trample you!",
+                   RPG_ICE, RPG_RESET);
         }
     }
 
@@ -268,15 +292,18 @@ int enemy_ai(
     }
     // If Enemy did less damage than the Hero's defense then deal one damage
     else if (Game->Enemy.stats.temp_atk < Game->Hero.stats.temp_def) {
-        printf(" for 1 damage\n");
+        printf(" for %s1 damage%s\n",
+               RPG_DAMAGE, RPG_RESET);
         Game->Hero.stats.hp = Game->Hero.stats.hp - 1;
     }
     // Otherwise calculate and print damage normally
     // (Enemy attack - Hero defense)
     else {
         printf(
-            " for %d damage\n",
-            (Game->Enemy.stats.temp_atk - Game->Hero.stats.temp_def)
+            " for %s%d damage%s\n",
+            RPG_DAMAGE,
+            (Game->Enemy.stats.temp_atk - Game->Hero.stats.temp_def),
+            RPG_RESET
         );
         Game->Hero.stats.hp = Game->Hero.stats.hp - Game->Enemy.stats.temp_atk +
                               Game->Hero.stats.temp_def;
@@ -320,9 +347,7 @@ int enemy_ai(
         else {
             assets(8);
         }
-    }
-    // Check if it is an Icy Stag if so make Icy Stag pictures
-    else if (Game->Enemy.stats.enemy_type == 4) {
+    } else if (Game->Enemy.stats.enemy_type == 4) {
         // If Enemy has more temp def than actual def
         if (Game->Enemy.stats.temp_def > (Game->Enemy.stats.def + 3)) {
             assets(11);

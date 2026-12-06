@@ -11,19 +11,20 @@
 
 #include "RPG_Assets.h"
 #include <stdio.h>
+#include "RPG_Colors.h"
 
 // Function for when each enemy dies
 int death(int type) {
     // If Mad Bunny
     if (type == 1) {
         assets(0);
-        printf("Mad Bunny died\n");
+        printf("%sMad Bunny%s %sdied%s\n", RPG_DAMAGE, RPG_RESET, RPG_GRAY, RPG_RESET);
         printf("=============\n");
     }
     // If Mad Bunny
     else if (type == 2) {
         assets(5);
-        printf("Fire Wolf died\n");
+        printf("%sFire Wolf%s %sdied%s\n", RPG_FIRE, RPG_RESET, RPG_GRAY, RPG_RESET);
         printf("=============\n");
     }
 }
@@ -36,23 +37,30 @@ int assets(int grab) {
         // Bunny series
         // Mad Bunny (Dead)
         case 0:
+            printf("%s", RPG_GRAY);
             printf(" o( xwx)\n");
             printf("   \\/\\/\n");
+            printf("%s", RPG_RESET);
             break;
         // Mad Bunny (Normal)
         case 1:
+            printf("%s", RPG_DAMAGE);
             printf("   /\\/\\\n");
             printf("  (owo )o\n");
+            printf("%s", RPG_RESET);
             printf("=============\n");
             break;
         // Mad Bunny (Enraged)
         case 2:
+            printf("%s", RPG_AMBER);
             printf("   /\\ v /\\\n");
             printf("  (  owo  )o\n");
+            printf("%s", RPG_RESET);
             printf("=============\n");
             break;
         // Flame Wolf (On Fire)
         case 3:
+            printf("%s", RPG_FIRE);
             printf("  ___/\\_____***    *\n");
             printf(" / /o      ***+*  *#*\n");
             printf(" \\/\\        *+*+* *+#*\n");
@@ -60,9 +68,11 @@ int assets(int grab) {
             printf("\\___   _____*+##*+#*\n");
             printf("    | | | | |**###+*\n");
             printf("    <_| <_| <_**+**\n");
+            printf("%s", RPG_RESET);
             break;
         // Flame Wolf (Normal)
         case 4:
+            printf("%s", RPG_FIRE);
             printf("  ___/\\_______     * \n");
             printf(" / /o         \\__*\\+\\*\n");
             printf(" \\/\\             \\/ /\n");
@@ -70,8 +80,10 @@ int assets(int grab) {
             printf("\\___   _____   ____|\n");
             printf("    | | | | | | | |\n");
             printf("    <_| <_| <_| <_|\n");
+            printf("%s", RPG_RESET);
             break;
         case 5:
+            printf("%s", RPG_GRAY);
             printf("  ___/\\_______       \n");
             printf(" /  x         \\__ \\#\\\n");
             printf(" \\/\\             \\/ /\n");
@@ -79,26 +91,34 @@ int assets(int grab) {
             printf("\\___   _____   ____|\n");
             printf("    | | | | | | | |\n");
             printf("    <_| <_| <_| <_|\n");
+            printf("%s", RPG_RESET);
             break;
         case 6:
+            printf("%s", RPG_SLIME);
             printf(" _____\n");
             printf("( o o )\n");
             printf(" -----\n");
+            printf("%s", RPG_RESET);
             break;
         case 7:
+            printf("%s", RPG_SLIME);
             printf(" _____\n");
             printf("( o o )_____\n");
             printf(" -----( o o ) \n");
             printf("       -----\n");
+            printf("%s", RPG_RESET);
             break;
         case 8:
+            printf("%s", RPG_SLIME);
             printf("       _____\n");
             printf(" _____(o o  )\n");
             printf("( o o )_____\n");
             printf(" -----( o o ) \n");
             printf("       -----\n");
+            printf("%s", RPG_RESET);
             break;
         case 9:
+            printf("%s", RPG_ICE);
             printf("\\ |-          |  | /\n");
             printf(" -\\    ______ \\--/-\n");
             printf("   \\__| O  O |__/\n");
@@ -112,8 +132,10 @@ int assets(int grab) {
             printf("     | |     | |  | |   | |\n");
             printf("     |_|     |_|  |_|   |_|\n");
             printf("     |_|     |_|  |_|   |_|\n");
+            printf("%s", RPG_RESET);
             break;
         case 10:
+            printf("%s", RPG_ICE);
             printf("\\*|-  *  *  * |  |*/ * *\n");
             printf(" -\\ *  ______ \\--/- * *\n");
             printf(" * \\__| O  O |__/ *    *\n");
@@ -127,8 +149,10 @@ int assets(int grab) {
             printf("*  * | |  *  | | *| |*  | |\n");
             printf("  *  |_| *** |_|* |_| * |_|\n");
             printf("*****|_|*****|_|**|_|***|_|\n");
+            printf("%s", RPG_RESET);
             break;
         case 11:
+            printf("%s", RPG_SILVER);
             printf("      ___________________________\n");
             printf("     /      V            V   V   \\\n");
             printf("    /    V       V        V        \\\n");
@@ -145,6 +169,7 @@ int assets(int grab) {
             printf("    |   V   | |     | |  | |   | |  V  |\n");
             printf("    |    V  |_|     |_|  |_|   |_|     |\n");
             printf("    |       |_|     |_|  |_|   |_|     /\n");
+            printf("%s", RPG_RESET);
             break;
     }
 

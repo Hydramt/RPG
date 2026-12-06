@@ -16,7 +16,7 @@
     do {                                                                       \
         while ((getchar()) != '\n') /*Clear Input buffer*/                     \
             ;                                                                  \
-        printf("Incorrect input\n");                                           \
+        printf("%sIncorrect input%s\n", RPG_DAMAGE, RPG_RESET);                \
     } while (0)
 
 /**

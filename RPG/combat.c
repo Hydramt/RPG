@@ -1,11 +1,11 @@
 #include "combat.h"
 #include "RPG_Assets.h"
+#include "RPG_Colors.h"
 #include "RPG_Subfunctions.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include "RPG_Colors.h"
 
 // Choose a color for each spell and item
 static const char* getCombatColor(const char* name) {
@@ -37,10 +37,10 @@ static const char* getCombatColor(const char* name) {
 
     return RPG_IVORY;
 }
- 
+
 int combat(
     /**
-     * @brief The Structure to contain the player character
+     * @brief Game holds the world, the enemy and the hero
      */
     World* const Game
 ) {
@@ -80,7 +80,7 @@ int combat(
     }
     count = 0;
 
-    // check the hero and the Enemy are alive
+    // While the Hero and the Enemy are alive
     while (Game->Hero.stats.hp > 0 && Game->Enemy.stats.hp > 0) {
 
         // Reset spell count for each combat turn
@@ -102,8 +102,7 @@ int combat(
          */
         int input_sticker = 1;
 
-        printf("\n%s%s=== COMBAT MENU ===%s\n",
-       RPG_BOLD, RPG_GOLD, RPG_RESET);
+        printf("\n%s%s=== COMBAT MENU ===%s\n", RPG_BOLD, RPG_GOLD, RPG_RESET);
 
         printf("1. %sFight%s\n", RPG_DAMAGE, RPG_RESET);
         printf("2. %sMagic%s\n", RPG_MAGIC, RPG_RESET);
@@ -112,12 +111,12 @@ int combat(
 
         // Check if the enemy is alive
         if (Game->Enemy.stats.hp != 0) {
-            // If it is the player makes a choice
+            // The player makes a choice
             printf("\n%sEnter your choice: %s", RPG_ICE, RPG_RESET);
             scanf("%d", &player_choice);
         }
 
-        // If the player chose 1
+        // If the player chooses fight
         if (player_choice == 1) {
             // The player attacks and sets the enemy to retaliate
             Game->Hero.stats.temp_atk = Game->Hero.stats.atk;
@@ -125,13 +124,15 @@ int combat(
             battle_check = 1;
         }
 
-        // If the player chose 2
+        // If the player chooses magic
         else if (player_choice == 2) {
 
             // Make Options for each Magic attack
             while (input_sticker == 1) {
 
-                printf("\n%s%s=== MAGIC ===%s\n", RPG_BOLD, RPG_GOLD, RPG_RESET);
+                printf(
+                    "\n%s%s=== MAGIC ===%s\n", RPG_BOLD, RPG_GOLD, RPG_RESET
+                );
 
                 for (dialog_check = magic_check; dialog_check > 0;
                      dialog_check--) {
@@ -140,9 +141,13 @@ int combat(
                     // Get the spell name
                     const char* spellName = spells(count - 1, 0, Game);
 
-                    printf("%d. %s%s%s\n", count,
-                            getCombatColor(spellName),
-                            spellName, RPG_RESET);
+                    printf(
+                        "%d. %s%s%s\n",
+                        count,
+                        getCombatColor(spellName),
+                        spellName,
+                        RPG_RESET
+                    );
                 }
 
                 count++;
@@ -166,13 +171,16 @@ int combat(
                 // If they did cast it and allow the enemy to retaliate
                 // Otherwise reset
                 else if (player_choice > 0 && player_choice < count) {
-                    
+
                     // Get the name of the spell being cast
                     const char* castName = spells(player_choice - 1, 0, Game);
 
-                    printf("The Hero cast %s%s%s\n",
-                    getCombatColor(castName),
-                    castName, RPG_RESET);
+                    printf(
+                        "The Hero cast %s%s%s\n",
+                        getCombatColor(castName),
+                        castName,
+                        RPG_RESET
+                    );
 
                     // Put the hero's temp def to his actual defense
                     // Incase the hero uses a defense boosting spell
@@ -186,9 +194,10 @@ int combat(
                     input_sticker = 0;
                 }
 
-                // If the player inputted a incorrect input return Invalid Input
+                // If the player inputted a incorrect input
                 else {
-                    printf("%sInvalid Input%s\n", RPG_DAMAGE, RPG_RESET);
+                    INCORRECT_INPUT;
+                    player_choice = 0;
                 }
 
                 // Reset count
@@ -202,7 +211,9 @@ int combat(
             // Make Options for each available item
             while (input_sticker == 1) {
 
-                printf("\n%s%s=== ITEMS ===%s\n", RPG_BOLD, RPG_GOLD, RPG_RESET);
+                printf(
+                    "\n%s%s=== ITEMS ===%s\n", RPG_BOLD, RPG_GOLD, RPG_RESET
+                );
 
                 for (dialog_check = item_check; dialog_check > 0;
                      dialog_check--) {
@@ -212,11 +223,16 @@ int combat(
                     const char* itemName =
                         items(Game->Hero.item.item_id[count - 1], 0, Game);
 
-                    printf("%d. %s%s%s x %s%d%s\n", count,
-                            getCombatColor(itemName), itemName,
-                            RPG_RESET, RPG_CURRENCY,
-                            Game->Hero.item.item_amount[count - 1],
-                            RPG_RESET);
+                    printf(
+                        "%d. %s%s%s x %s%d%s\n",
+                        count,
+                        getCombatColor(itemName),
+                        itemName,
+                        RPG_RESET,
+                        RPG_CURRENCY,
+                        Game->Hero.item.item_amount[count - 1],
+                        RPG_RESET
+                    );
                 }
 
                 // Check if out of items
@@ -229,7 +245,7 @@ int combat(
                 else {
                     // Print Back before offering a choice
                     count++;
-                    
+
                     printf("%d. %sBack%s\n", count, RPG_GRAY, RPG_RESET);
                     printf("\n%sEnter your choice: %s", RPG_ICE, RPG_RESET);
                     scanf("%d", &player_choice);
@@ -245,13 +261,18 @@ int combat(
                 // If it was print the item then use it up
                 else if (player_choice > 0 && player_choice < count) {
                     count = 0;
-                    
-                    // Get the name of the item being used
-                    const char* usedItem = items(Game->Hero.item.item_id[player_choice - 1], 0, Game);
 
-                    printf("The Hero used a %s%s%s\n", 
-                            getCombatColor(usedItem),
-                            usedItem, RPG_RESET);
+                    // Get the name of the item being used
+                    const char* usedItem = items(
+                        Game->Hero.item.item_id[player_choice - 1], 0, Game
+                    );
+
+                    printf(
+                        "The Hero used a %s%s%s\n",
+                        getCombatColor(usedItem),
+                        usedItem,
+                        RPG_RESET
+                    );
 
                     // Put the hero's temp def to his actual defense
                     // Incase the hero uses a defense boosting item
@@ -299,6 +320,11 @@ int combat(
                     // Allows the enemy to retaliate
                     battle_check = 1;
                 }
+                // If the player input incorrectly
+                else {
+                    INCORRECT_INPUT;
+                    player_choice = 0;
+                }
 
                 // Reset count
                 count = 0;
@@ -309,16 +335,18 @@ int combat(
         // If the player chose 4
         else if (player_choice == 4) {
             // They run away with cowardice
-            printf("\n%sYou ran away from the battle!%s\n",
-                    RPG_GRAY, RPG_RESET);
-            
+            printf(
+                "\n%sYou ran away from the battle!%s\n", RPG_GRAY, RPG_RESET
+            );
+
             return 0;
         }
 
-        // If player enters an invalid choice
+        // If the player input incorrectly
         else {
-            printf("\n%sInvalid Choice! Please enter a number 1-4.%s\n\n",
-                    RPG_DAMAGE, RPG_RESET);
+            printf("\nInvalid Choice! Please enter a number 1-4.\n\n");
+            INCORRECT_INPUT;
+            player_choice = 0;
         }
 
         // Check if the Hero attacked
@@ -345,20 +373,31 @@ int combat(
 
             battle_check = 0;
             // Print known stats
-            printf("\n%s%s--- BATTLE STATS ---%s\n",
-                    RPG_BOLD, RPG_GOLD, RPG_RESET);
+            printf(
+                "\n%s%s--- BATTLE STATS ---%s\n", RPG_BOLD, RPG_GOLD, RPG_RESET
+            );
 
-            printf("Enemy HP: %s%d%s\n",
-                    RPG_DAMAGE, Game->Enemy.stats.hp, RPG_RESET);
+            printf(
+                "Enemy HP: %s%d%s\n",
+                RPG_DAMAGE,
+                Game->Enemy.stats.hp,
+                RPG_RESET
+            );
 
-            printf("Enemy MP: %s%d%s\n",
-                    RPG_MANA, Game->Enemy.stats.mp, RPG_RESET);
+            printf(
+                "Enemy MP: %s%d%s\n", RPG_MANA, Game->Enemy.stats.mp, RPG_RESET
+            );
 
-            printf("\nHero HP: %s%d%s\n",
-                    RPG_HEALTH, Game->Hero.stats.hp, RPG_RESET);
+            printf(
+                "\nHero HP: %s%d%s\n",
+                RPG_HEALTH,
+                Game->Hero.stats.hp,
+                RPG_RESET
+            );
 
-            printf("Hero MP: %s%d%s\n",
-                    RPG_MANA, Game->Hero.stats.mp, RPG_RESET);
+            printf(
+                "Hero MP: %s%d%s\n", RPG_MANA, Game->Hero.stats.mp, RPG_RESET
+            );
 
             // Reset temporary stats
             Game->Hero.stats.temp_atk = 0;

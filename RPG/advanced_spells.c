@@ -1,70 +1,136 @@
+#include "RPG_Colors.h"
 #include "RPG_Subfunctions.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include "RPG_Colors.h"
 
-int check(int grab) {
-    switch (grab) {
+int check(int type) {
+    // Check monster type
+    switch (type) {
         case 1:
-            printf("The %sMad Bunny%s\n",
-                   RPG_DAMAGE, RPG_RESET);
-            printf("Str:%s3%s Def:%s0%s\n",
-                   RPG_DAMAGE, RPG_RESET, RPG_SILVER, RPG_RESET);
-            printf("Max Hp:%s40%s Max Mp:%s20%s\n",
-                   RPG_HEALTH, RPG_RESET, RPG_MANA, RPG_RESET);
-            printf("%sMad Bunnies%s: A beginner enemy.\n",
-                   RPG_DAMAGE, RPG_RESET);
-            printf("Beware, at %shalf health%s it enters\n",
-                   RPG_HEALTH, RPG_RESET);
-            printf("a %sfrenzy%s.\n",
-                   RPG_AMBER, RPG_RESET);
+            printf("The %sMad Bunny%s\n", RPG_DAMAGE, RPG_RESET);
+            printf(
+                "Str:%s3%s Def:%s0%s\n",
+                RPG_DAMAGE,
+                RPG_RESET,
+                RPG_SILVER,
+                RPG_RESET
+            );
+            printf(
+                "Max Hp:%s40%s Max Mp:%s20%s\n",
+                RPG_HEALTH,
+                RPG_RESET,
+                RPG_MANA,
+                RPG_RESET
+            );
+            printf(
+                "%sMad Bunnies%s: A beginner enemy.\n", RPG_DAMAGE, RPG_RESET
+            );
+            printf(
+                "Beware, at %shalf health%s it enters\n", RPG_HEALTH, RPG_RESET
+            );
+            printf("a %sfrenzy%s.\n", RPG_AMBER, RPG_RESET);
             break;
         case 2:
-            printf("The %sFire Wolf%s\n",
-                   RPG_FIRE, RPG_RESET);
-            printf("Str:%s7%s Def:%s2%s\n",
-                   RPG_DAMAGE, RPG_RESET, RPG_SILVER, RPG_RESET);
-            printf("Max Hp:%s80%s Max Mp:%s50%s\n",
-                   RPG_HEALTH, RPG_RESET, RPG_MANA, RPG_RESET);
-            printf("The %sFire Wolf%s: A dangerous inhabitant\n",
-                   RPG_FIRE, RPG_RESET);
-            printf("of The %sCave%s. The hotter it %sburns%s the\n",
-                   RPG_DAMAGE, RPG_RESET, RPG_FIRE, RPG_RESET);
-            printf("stronger it is! Using %schill%s may be\n",
-                   RPG_ICE, RPG_RESET);
+            printf("The %sFire Wolf%s\n", RPG_FIRE, RPG_RESET);
+            printf(
+                "Str:%s7%s Def:%s2%s\n",
+                RPG_DAMAGE,
+                RPG_RESET,
+                RPG_SILVER,
+                RPG_RESET
+            );
+            printf(
+                "Max Hp:%s80%s Max Mp:%s50%s\n",
+                RPG_HEALTH,
+                RPG_RESET,
+                RPG_MANA,
+                RPG_RESET
+            );
+            printf(
+                "The %sFire Wolf%s: A dangerous inhabitant\n",
+                RPG_FIRE,
+                RPG_RESET
+            );
+            printf(
+                "of The %sCave%s. The hotter it %sburns%s the\n",
+                RPG_DAMAGE,
+                RPG_RESET,
+                RPG_FIRE,
+                RPG_RESET
+            );
+            printf(
+                "stronger it is! Using %schill%s may be\n", RPG_ICE, RPG_RESET
+            );
             printf("helpful.\n");
             break;
         case 3:
-            printf("%sSlime%s\n",
-                   RPG_SLIME, RPG_RESET);
-            printf("Str:%s4%s Def:%s4%s\n",
-                   RPG_DAMAGE, RPG_RESET, RPG_SILVER, RPG_RESET);
-            printf("Max Hp:%s20%s Max Mp:%s0%s\n",
-                   RPG_HEALTH, RPG_RESET, RPG_MANA, RPG_RESET);
-            printf("%sSlimes%s: One of the most basic enemies.\n",
-                   RPG_SLIME, RPG_RESET);
-            printf("They like to eat your %shp%s and %smana%s slowly.\n",
-                   RPG_HEALTH, RPG_RESET, RPG_MANA, RPG_RESET);
+            printf("%sSlime%s\n", RPG_SLIME, RPG_RESET);
+            printf(
+                "Str:%s4%s Def:%s4%s\n",
+                RPG_DAMAGE,
+                RPG_RESET,
+                RPG_SILVER,
+                RPG_RESET
+            );
+            printf(
+                "Max Hp:%s20%s Max Mp:%s0%s\n",
+                RPG_HEALTH,
+                RPG_RESET,
+                RPG_MANA,
+                RPG_RESET
+            );
+            printf(
+                "%sSlimes%s: One of the most basic enemies.\n",
+                RPG_SLIME,
+                RPG_RESET
+            );
+            printf(
+                "They like to eat your %shp%s and %smana%s slowly.\n",
+                RPG_HEALTH,
+                RPG_RESET,
+                RPG_MANA,
+                RPG_RESET
+            );
             printf("Beware groups of them as they can quickly\n");
             printf("multiply and swarm you.\n");
             break;
         case 4:
-            printf("The %sIcy Stag%s\n",
-                   RPG_ICE, RPG_RESET);
-            printf("Str:%s6%s Def:%s3%s\n",
-                   RPG_DAMAGE, RPG_RESET, RPG_SILVER, RPG_RESET);
-            printf("Max Hp:%s60%s Max Mp:%s100%s\n",
-                   RPG_HEALTH, RPG_RESET, RPG_MANA, RPG_RESET);
-            printf("The %sIcy Stag%s: A creature of the cold.\n",
-                   RPG_ICE, RPG_RESET);
+            printf("The %sIcy Stag%s\n", RPG_ICE, RPG_RESET);
+            printf(
+                "Str:%s6%s Def:%s3%s\n",
+                RPG_DAMAGE,
+                RPG_RESET,
+                RPG_SILVER,
+                RPG_RESET
+            );
+            printf(
+                "Max Hp:%s60%s Max Mp:%s100%s\n",
+                RPG_HEALTH,
+                RPG_RESET,
+                RPG_MANA,
+                RPG_RESET
+            );
+            printf(
+                "The %sIcy Stag%s: A creature of the cold.\n",
+                RPG_ICE,
+                RPG_RESET
+            );
             printf("It does not like debuffs and will attempt\n");
             printf("to shed them if possible. When it reaches\n");
-            printf("%shalf health%s it will attempt to defend\n",
-                   RPG_HEALTH, RPG_RESET);
-            printf("itself with it's %sicy shell%s. It's %smana%s is\n",
-                   RPG_ICE, RPG_RESET, RPG_MANA, RPG_RESET);
+            printf(
+                "%shalf health%s it will attempt to defend\n",
+                RPG_HEALTH,
+                RPG_RESET
+            );
+            printf(
+                "itself with it's %sicy shell%s. It's %smana%s is\n",
+                RPG_ICE,
+                RPG_RESET,
+                RPG_MANA,
+                RPG_RESET
+            );
             printf("not endless.\n");
             break;
     }

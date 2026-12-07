@@ -324,4 +324,24 @@ int level_up(World* const Game);
  */
 int save_menu(World* const Game, int saving);
 
+/**
+ * @brief How much a spells damage is multiplied by its skill tree level
+ *
+ * @param spell_id Which spell it is
+ * @return 1, 2, or 4
+ */
+int skill_mult(int spell_id);
+
+/**
+ * @brief Sets every spell back to level 1
+ */
+void reset_skills(void);
+
+/**
+ * @brief Lets the Hero upgrade their spells with gold
+ *
+ * @param Game holds the world, the enemy and the hero
+ */
+int skill_tree(World* const Game);
+
 #endif

@@ -190,6 +190,12 @@ int combat(
                     battle_check = 1;
                     // Cast the spell
                     spells(player_choice - 1, 1, Game);
+                    // Apply the skill tree upgrade
+                    Game->Hero.stats.temp_atk =
+                        Game->Hero.stats.temp_atk *
+                        skill_mult(
+                            Game->Hero.spell.spell_id[player_choice - 1]
+                        );
                     // Allow the player to leave the menu
                     input_sticker = 0;
                 }

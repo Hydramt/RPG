@@ -52,6 +52,7 @@ void showVillageMenu(void) {
     printf("2. %sShop%s\n", RPG_CURRENCY, RPG_RESET);
     printf("3. %sQuest Board%s\n", RPG_MAGIC, RPG_RESET);
     printf("4. %sChurch%s\n", RPG_HOLY, RPG_RESET);
+    printf("5. %sSkill Tree%s\n", RPG_AMBER, RPG_RESET);
     printf("%s0. Leave Village%s\n", RPG_GRAY, RPG_RESET);
     printf("%sChoose an option: %s", RPG_ICE, RPG_RESET);
 }
@@ -455,6 +456,8 @@ void visitVillage(World* const Game) {
             visitQuestBoard();
         } else if (villageChoice == 4) {
             visitChurch(Game);
+        } else if (villageChoice == 5) {
+            skill_tree(Game);
         } else if (villageChoice == 0) {
             printf("%sYou left the village.%s\n", RPG_GRAY, RPG_RESET);
 

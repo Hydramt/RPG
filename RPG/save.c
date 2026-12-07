@@ -271,6 +271,9 @@ void start_up(World* const Game, char file_name[]) {
     // Set Gimmicks to 0
     Game->Enemy.gimmick.burn_absorb = 0;
     Game->Enemy.gimmick.poison_heal = 0;
+
+    // Spell upgrades don't carry over
+    reset_skills();
 }
 
 /**

@@ -26,10 +26,10 @@ void initQuest(Quest QuestLog[Max_Quest]) {
     // Slime Quest
     QuestLog[2] = (Quest){
         3,
-        "Slime On The Rise"
+        "Slime On The Rise",
         "Defeat the Slime near the village",
         Quest_Not_Started,
-
+        200
     };
 }
 

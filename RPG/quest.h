@@ -4,16 +4,12 @@
 #define Max_Quest 3
 
 // Quest status
-typedef enum {
-    Quest_Not_Started,
-    Quest_Active,
-    Quest_Completed
-} Queststate;
+typedef enum { Quest_Not_Started, Quest_Active, Quest_Completed } Queststate;
 
 // Information stored for each quest
 typedef struct {
     int id;
-    char title[50];
+    char title[100];
     char description[150];
     Queststate state;
     int GoldReward;
